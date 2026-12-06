@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tsering Megeji | Exploring the World</title>
+<style>
+/* ===== Theme variables (premium dark + gold) ===== */
+:root {
+  --black: #0b0b0c;
+  --charcoal: #161618;
+  --charcoal-2: #1f1f22;
+  --white: #f5f3ee;
+  --muted: #a7a49c;
+  --gold: #c9a45c;
+  --gold-soft: #e7cf96;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: "Georgia", "Times New Roman", serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+section { padding: 110px 8%; }
+.sans { font-family: "Segoe UI", Arial, sans-serif; }
+.eyebrow {
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: 4px; text-transform: uppercase;
+  font-size: 0.75rem; color: var(--gold);
+}
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin: 10px 0 22px; }
+
+/* ===== Navigation ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 8%; transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled { background: rgba(11,11,12,0.92); backdrop-filter: blur(10px); padding: 14px 8%; }
+.logo { font-family: "Segoe UI", sans-serif; letter-spacing: 3px; font-weight: 600; color: var(--gold); }
+.nav-links { display: flex; gap: 34px; list-style: none; font-family: "Segoe UI", sans-serif; font-size: 0.9rem; }
+.nav-links a { position: relative; padding: 4px 0; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 1px;
+  background: var(--gold); transition: width 0.35s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh; padding: 0; position: relative;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(rgba(11,11,12,0.55), rgba(11,11,12,0.95)),
+              url("images/1.jpg") center/cover no-repeat;
+}
+.hero-content { animation: fadeUp 1.4s ease both; }
+.hero h1 {
+  font-size: clamp(2.8rem, 9vw, 7rem); font-weight: 400;
+  letter-spacing: 6px; line-height: 1.05;
+}
+.hero h1 span { color: var(--gold); }
+.tagline { font-style: italic; color: var(--gold-soft); font-size: clamp(1.1rem, 2vw, 1.5rem); margin: 22px 0 40px; }
+.btn {
+  display: inline-block; padding: 15px 38px; border: 1px solid var(--gold);
+  color: var(--gold); font-family: "Segoe UI", sans-serif; letter-spacing: 2px;
+  border-radius: 40px; transition: all 0.4s; cursor: pointer; background: transparent;
+}
+.btn:hover { background: var(--gold); color: var(--black); box-shadow: 0 10px 30px rgba(201,164,92,0.35); }
+.scroll-hint {
+  position: absolute; bottom: 30px; left: 50%; width: 1px; height: 60px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: pulse 2s infinite;
+}
+
+/* ===== Generic section background ===== */
+.alt { background: var(--charcoal); }
+.section-head { text-align: center; margin-bottom: 60px; }
+
+/* ===== About ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; max-width: 1200px; margin: auto; }
+.about-img {
+  width: 100%; height: 560px; object-fit: cover; border-radius: var(--radius);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6); transition: transform 0.6s;
+}
+.about-img:hover { transform: translateY(-6px); }
+.about-text p { color: var(--muted); margin-bottom: 18px; font-size: 1.05rem; }
+.about-text strong { color: var(--white); font-weight: 400; }
+.facts { display: flex; gap: 30px; margin-top: 30px; }
+.facts div { border-left: 2px solid var(--gold); padding-left: 14px; }
+.facts b { display: block; font-size: 1.6rem; font-weight: 400; color: var(--gold); }
+
+/* ===== Hobbies ===== */
+.hobby-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; max-width: 1100px; margin: auto; }
+.hobby-card {
+  position: relative; height: 480px; border-radius: var(--radius); overflow: hidden;
+  background-size: cover; background-position: center; transition: transform 0.5s, box-shadow 0.5s;
+}
+.hobby-card.travel { background-image: url("images/2.jpg"); }
+.hobby-card.food { background-image: url("images/3.jpg"); }
+.hobby-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11,11,12,0.96), rgba(11,11,12,0.2));
+  transition: background 0.5s;
+}
+.hobby-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+.hobby-card:hover::before { background: linear-gradient(to top, rgba(11,11,12,0.98), rgba(11,11,12,0.45)); }
+.hobby-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px; z-index: 2; }
+.hobby-info h3 { font-size: 2rem; font-weight: 400; margin: 8px 0; }
+.hobby-info p { color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 0.95rem; }
+
+/* ===== Gallery ===== */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  grid-auto-rows: 260px; max-width: 1300px; margin: auto;
+}
+.gallery-item {
+  position: relative; overflow: hidden; border-radius: 14px; cursor: pointer;
+  background: var(--charcoal-2);
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s ease, filter 0.5s;
+}
+.gallery-item:hover img { transform: scale(1.08); filter: brightness(0.75); }
+.gallery-item::after {
+  content: "View"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: "Segoe UI", sans-serif; letter-spacing: 3px; color: var(--gold-soft);
+  opacity: 0; transition: opacity 0.4s;
+}
+.gallery-item:hover::after { opacity: 1; }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.tall { grid-row: span 2; }
+
+/* ===== Lightbox preview ===== */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.4s;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 12px; object-fit: contain; }
+.lb-btn {
+  position: absolute; background: none; border: none; color: var(--white);
+  font-size: 2.5rem; cursor: pointer; padding: 20px; transition: color 0.3s;
+}
+.lb-btn:hover { color: var(--gold); }
+.lb-close { top: 10px; right: 20px; }
+.lb-prev { left: 15px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 15px; top: 50%; transform: translateY(-50%); }
+.lb-count { position: absolute; bottom: 20px; font-family: "Segoe UI", sans-serif; color: var(--muted); }
+
+/* ===== Journey ===== */
+.journey {
+  position: relative; text-align: center;
+  background: linear-gradient(rgba(11,11,12,0.8), rgba(11,11,12,0.92)),
+              url("images/4.jpg") center/cover fixed;
+}
+.journey p { max-width: 760px; margin: 0 auto 20px; color: var(--muted); font-size: 1.1rem; }
+.journey-stats { display: flex; justify-content: center; gap: 70px; margin-top: 50px; flex-wrap: wrap; }
+.journey-stats div { text-align: center; }
+.journey-stats b { font-size: 2.2rem; font-weight: 400; color: var(--gold); display: block; }
+.journey-stats span { font-family: "Segoe UI", sans-serif; font-size: 0.85rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+/* ===== Contact ===== */
+.contact { text-align: center; }
+.contact p.lead { font-size: 1.25rem; font-style: italic; color: var(--gold-soft); max-width: 700px; margin: 0 auto 40px; }
+.contact-img { width: 100%; max-width: 900px; height: 320px; object-fit: cover; border-radius: var(--radius); margin: 0 auto 50px; }
+footer { text-align: center; padding: 30px; color: var(--muted); font-family: "Segoe UI", sans-serif; font-size: 0.85rem; border-top: 1px solid var(--charcoal-2); }
+
+/* ===== Reveal-on-scroll animation ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ===== Responsive ===== */
+@media (max-width: 1000px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px) {
+  section { padding: 80px 6%; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: fixed; top: 0; right: -100%; height: 100vh; width: 70%;
+    background: var(--charcoal); flex-direction: column; justify-content: center; align-items: center;
+    gap: 36px; font-size: 1.1rem; transition: right 0.4s;
+  }
+  .nav-links.open { right: 0; }
+  .about-grid, .hobby-grid { grid-template-columns: 1fr; }
+  .about-img { height: 400px; }
+  .hobby-card { height: 380px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  .gallery-item.wide { grid-column: span 2; }
+  .journey { background-attachment: scroll; }
+}
+@media (max-width: 500px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.wide { grid-column: auto; }
+  .facts { flex-direction: column; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+  <div class="logo">TSERING MEGEJI</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="nav-link">Home</a></li>
+    <li><a href="#about" class="nav-link">About Me</a></li>
+    <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+    <li><a href="#journey" class="nav-link">Journey</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">Welcome</p>
+    <h1>TSERING <span>MEGEJI</span></h1>
+    <p class="tagline">Exploring the World, One Journey at a Time.</p>
+    <a href="#about" class="btn">Explore My World</a>
+  </div>
+  <div class="scroll-hint"></div>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <!-- Profile photo: replace images/5.jpg with any of your photos -->
+    <img class="about-img reveal" src="images/3.jpg" alt="Tsering Megeji">
+    <div class="about-text reveal">
+      <p class="eyebrow">About Me</p>
+      <h2>A Heart Made for the Road</h2>
+      <p>Hello, I'm <strong>Tsering Megeji</strong>, a traveller at heart from <strong>Rupa, West Kameng</strong>, a beautiful place in <strong>Arunachal Pradesh, Northeast India</strong>. Growing up surrounded by misty mountains and gentle valleys taught me to slow down, notice the small things, and appreciate the stories every landscape holds.</p>
+      <p>I'm a curious and friendly person who loves meeting new people, learning their traditions, and sharing a meal together. Every new road, village, or hilltop is a chance to discover something unexpected, and I believe the best experiences are the ones that surprise you.</p>
+      <div class="facts">
+        <div><b>Rupa</b>My Hometown</div>
+        <div><b>West Kameng</b>My District</div>
+        <div><b>Arunachal</b>My State</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOBBIES ===== -->
+<section id="hobbies" class="alt">
+  <div class="section-head reveal">
+    <p class="eyebrow">What I Love</p>
+    <h2>Hobbies &amp; Passions</h2>
+  </div>
+  <div class="hobby-grid">
+    <div class="hobby-card travel reveal">
+      <div class="hobby-info">
+        <p class="eyebrow">Adventure</p>
+        <h3>Travelling</h3>
+        <p>Majestic mountains, rolling landscapes, winding road trips, and the thrill of every new horizon.</p>
+      </div>
+    </div>
+    <div class="hobby-card food reveal">
+      <div class="hobby-info">
+        <p class="eyebrow">Flavours</p>
+        <h3>Food</h3>
+        <p>Traditional dishes, lovingly cooked meals, bustling street food, and exploring flavours from every corner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="section-head reveal">
+    <p class="eyebrow">Moments</p>
+    <h2>My Photo Gallery</h2>
+    <p style="color:var(--muted)">Click any photograph to preview it.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Each item uses one of the uploaded photos (images/1.jpg ... images/8.jpg) -->
+    <div class="gallery-item wide"><img src="images/1.jpg" alt="Photo 1"></div>
+    <div class="gallery-item"><img src="images/2.jpg" alt="Photo 2"></div>
+    <div class="gallery-item tall"><img src="images/3.jpg" alt="Photo 3"></div>
+    <div class="gallery-item"><img src="images/4.jpg" alt="Photo 4"></div>
+    <div class="gallery-item"><img src="images/5.jpg" alt="Photo 5"></div>
+    <div class="gallery-item wide"><img src="images/6.jpg" alt="Photo 6"></div>
+    <div class="gallery-item"><img src="images/7.jpg" alt="Photo 7"></div>
+    <div class="gallery-item"><img src="images/8.jpg" alt="Photo 8"></div>
+  </div>
+</section>
+
+<!-- Lightbox used for image preview -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <img id="lbImg" src="" alt="Preview">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- ===== JOURNEY ===== -->
+<section id="journey" class="journey">
+  <div class="section-head reveal">
+    <p class="eyebrow">My Roots</p>
+    <h2>My Journey Begins in Rupa</h2>
+  </div>
+  <p class="reveal">Nestled in the foothills of West Kameng, Rupa is a peaceful town surrounded by towering mountains, lush forests, and crystal-clear streams. Its quiet mornings, rich Monpa and Sherdukpen culture, and warm community have shaped who I am.</p>
+  <p class="reveal">Arunachal Pradesh, the "Land of the Dawn-Lit Mountains," is a place of breathtaking landscapes, diverse traditions, and festivals that bring people together. It is where my journey began, and it keeps calling me back.</p>
+  <div class="journey-stats reveal">
+    <div><b>Mountains</b><span>Everywhere</span></div>
+    <div><b>Cultures</b><span>Rich &amp; Diverse</span></div>
+    <div><b>Peace</b><span>Always Near</span></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact alt">
+  <div class="reveal">
+    <p class="eyebrow">Let's Connect</p>
+    <h2>Thank You</h2>
+    <img class="contact-img" src="images/7.jpg" alt="Scenic view">
+    <p class="lead">Thank you for visiting my personal website. Stay connected and keep exploring!</p>
+  </div>
+</section>
+
+<footer>&copy; 2026 Tsering Megeji &middot; Rupa, West Kameng, Arunachal Pradesh</footer>
+
+<script>
+/* ===== Navbar: shrink/background on scroll and highlight active link ===== */
+const navbar = document.getElementById('navbar');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  // Highlight the nav link for the section currently in view
+  document.querySelectorAll('section[id], header[id]').forEach(sec => {
+    const top = sec.offsetTop - 150;
+    if (window.scrollY >= top && window.scrollY < top + sec.offsetHeight) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + sec.id));
+    }
+  });
+});
+
+/* ===== Mobile menu toggle ===== */
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+// Close the mobile menu after picking a link
+navLinks.forEach(l => l.addEventListener('click', () => navMenu.classList.remove('open')));
+
+/* ===== Reveal sections on scroll ===== */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ===== Gallery lightbox preview ===== */
+const galleryImgs = Array.from(document.querySelectorAll('#galleryGrid img'));
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCount = document.getElementById('lbCount');
+let currentIndex = 0;
+
+function showImage(i) {
+  currentIndex = (i + galleryImgs.length) % galleryImgs.length;
+  lbImg.src = galleryImgs[currentIndex].src;
+  lbImg.alt = galleryImgs[currentIndex].alt;
+  lbCount.textContent = (currentIndex + 1) + ' / ' + galleryImgs.length;
+}
+function openLightbox(i) { showImage(i); lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+
+document.querySelectorAll('.gallery-item').forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => showImage(currentIndex - 1));
+document.getElementById('lbNext').addEventListener('click', () => showImage(currentIndex + 1));
+// Click the dark backdrop to close
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+// Keyboard controls: Esc, arrows
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+  if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+});
+</script>
+</body>
+</html>
